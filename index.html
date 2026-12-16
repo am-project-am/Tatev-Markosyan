@@ -4,9 +4,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AMPROJECT — Coming Soon</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>AMPROJECT.AM</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
 * {
@@ -16,253 +17,78 @@
 }
 
 body {
-  overflow: hidden;
-  background: #100b08;
-  font-family: 'Cormorant Garamond', serif;
-}
-
-.page {
   min-height: 100vh;
+  background: #f5f2eb;
   display: flex;
   align-items: center;
   justify-content: center;
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at center, #352218 0%, #1c120d 48%, #090706 100%);
 }
 
-/* MOVING BACKGROUND LIGHT */
-
-.light {
-  position: absolute;
-  width: 500px;
-  height: 500px;
-  border-radius: 50%;
-  filter: blur(110px);
-  opacity: .22;
-  animation: lightMove 12s ease-in-out infinite alternate;
-}
-
-.light.one {
-  background: #a16a39;
-  top: -220px;
-  left: -150px;
-}
-
-.light.two {
-  background: #70472a;
-  bottom: -250px;
-  right: -120px;
-  animation-delay: 3s;
-}
-
-@keyframes lightMove {
-  from { transform: translate(0,0) scale(1); }
-  to { transform: translate(140px,100px) scale(1.4); }
-}
-
-/* GOLDEN CIRCLES */
-
-.circle {
-  position: absolute;
-  width: 700px;
-  height: 700px;
-  border: 1px solid rgba(178,125,75,.12);
-  border-radius: 50%;
-  animation: rotate 40s linear infinite;
-}
-
-.circle.two {
-  width: 900px;
-  height: 900px;
-  border-color: rgba(178,125,75,.07);
-  animation-direction: reverse;
-  animation-duration: 55s;
-}
-
-@keyframes rotate {
-  to { transform: rotate(360deg); }
-}
-
-/* FLOATING PARTICLES */
-
-.particles span {
-  position: absolute;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: #bd9063;
-  box-shadow: 0 0 12px #b17b4d;
-  animation: sparkle 4s infinite ease-in-out;
-}
-
-.particles span:nth-child(1) {top:15%;left:20%;}
-.particles span:nth-child(2) {top:30%;left:80%;animation-delay:1s;}
-.particles span:nth-child(3) {top:70%;left:15%;animation-delay:2s;}
-.particles span:nth-child(4) {top:80%;left:75%;animation-delay:1.5s;}
-.particles span:nth-child(5) {top:20%;left:65%;animation-delay:3s;}
-.particles span:nth-child(6) {top:55%;left:90%;animation-delay:2.5s;}
-.particles span:nth-child(7) {top:45%;left:8%;animation-delay:1.2s;}
-.particles span:nth-child(8) {top:90%;left:48%;animation-delay:3.5s;}
-
-@keyframes sparkle {
-  0%,100% {opacity:.1;transform:scale(.5);}
-  50% {opacity:1;transform:scale(2);}
-}
-
-/* CONTENT */
-
-.content {
-  position: relative;
-  z-index: 3;
+.container {
   text-align: center;
   padding: 25px;
-  animation: appear 2s ease both;
 }
 
-@keyframes appear {
-  from {opacity:0; transform:translateY(35px);}
-  to {opacity:1; transform:translateY(0);}
-}
-
-.logo {
-  color: #956a47;
-  font-size: 17px;
-  letter-spacing: 12px;
-  margin-bottom: 75px;
-  animation: logoGlow 4s infinite alternate;
-}
-
-@keyframes logoGlow {
-  from {opacity:.55;}
-  to {opacity:1;}
-}
-
-/* ANIMATED TEXT */
+/* MAIN TITLE */
 
 h1 {
-  color: #a87950;
-  font-size: clamp(55px, 9vw, 110px);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -2px;
-  animation: textFloat 5s ease-in-out infinite;
-  text-shadow: 0 5px 35px rgba(139,88,49,.25);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(55px, 11vw, 125px);
+  font-weight: 500;
+  letter-spacing: 5px;
+  color: #172b43;
+  animation: titleAppear 2s ease both;
 }
 
-h1 span {
-  display: block;
-  color: #c09a76;
-  font-style: italic;
-  margin-top: 15px;
-  animation: secondFloat 5s ease-in-out infinite;
-}
-
-@keyframes textFloat {
-  0%,100% {transform:translateY(0);}
-  50% {transform:translateY(-13px);}
-}
-
-@keyframes secondFloat {
-  0%,100% {transform:translateY(0);}
-  50% {transform:translateY(9px);}
-}
-
-/* LIGHT SWEEP */
-
-h1 {
-  background: linear-gradient(
-    110deg,
-    #785032 10%,
-    #bd936c 35%,
-    #e0c1a0 50%,
-    #9d704d 65%,
-    #785032 90%
-  );
-  background-size: 250% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: textFloat 5s ease-in-out infinite,
-             textShine 7s linear infinite;
-}
-
-@keyframes textShine {
-  to {background-position: 250% center;}
-}
+/* COMING SOON TEXT */
 
 .subtitle {
-  color: #927254;
-  font-family: Arial, sans-serif;
-  font-size: 10px;
-  letter-spacing: 5px;
-  margin-top: 40px;
-  text-transform: uppercase;
-}
-
-.line {
-  width: 100px;
-  height: 1px;
-  margin: 35px auto 25px;
-  background: linear-gradient(90deg,transparent,#aa8058,transparent);
-}
-
-.stay {
-  color: #a6815e;
-  font-family: Arial, sans-serif;
-  font-size: 10px;
-  letter-spacing: 9px;
-  animation: fade 3s infinite;
-}
-
-@keyframes fade {
-  50% {opacity:.35;}
-}
-
-.footer {
-  position: absolute;
-  bottom: 28px;
-  width: 100%;
-  text-align: center;
-  color: #72533b;
-  font-family: Arial, sans-serif;
-  font-size: 9px;
+  margin-top: 18px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(21px, 3vw, 34px);
+  font-weight: 400;
   letter-spacing: 3px;
-  z-index: 3;
+  color: #263b54;
+  animation: disappear 5s ease-in-out infinite;
 }
 
-@media(max-width:600px) {
-  .logo {
-    font-size: 13px;
-    letter-spacing: 8px;
-    margin-bottom: 65px;
+@keyframes titleAppear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
   }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
+@keyframes disappear {
+  0%, 100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  60% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  80% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media(max-width: 600px) {
   h1 {
-    font-size: 55px;
-  }
-
-  .subtitle {
-    font-size: 9px;
     letter-spacing: 2px;
   }
 
-  .circle {
-    width: 400px;
-    height: 400px;
-  }
-
-  .circle.two {
-    width: 550px;
-    height: 550px;
-  }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
+  .subtitle {
+    letter-spacing: 2px;
   }
 }
 </style>
@@ -270,41 +96,13 @@ h1 {
 
 <body>
 
-<div class="page">
+<div class="container">
 
-  <div class="light one"></div>
-  <div class="light two"></div>
+  <h1>AMPROJECT.AM</h1>
 
-  <div class="circle"></div>
-  <div class="circle two"></div>
-
-  <div class="particles">
-    <span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span>
+  <div class="subtitle">
+    Something New is Coming
   </div>
-
-  <main class="content">
-
-    <div class="logo">AMPROJECT</div>
-
-    <h1>
-      Something New
-      <span>is Coming</span>
-    </h1>
-
-    <div class="subtitle">
-      A New Experience Is On Its Way
-    </div>
-
-    <div class="line"></div>
-
-    <div class="stay">STAY TUNED</div>
-
-  </main>
-
-  <footer class="footer">
-    AMPROJECT.AM &nbsp; © 2026
-  </footer>
 
 </div>
 
