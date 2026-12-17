@@ -4,363 +4,835 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Տաթև Մարկոսյան | Քիթ-կոկորդ-ականջաբան</title>
 
-<title>AM | Medical Center</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Noto+Sans+Armenian:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+:root {
+  --blue:#477c91;
+  --dark:#203c4a;
+  --light:#f1f7f9;
+  --text:#344b56;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Sans Armenian',sans-serif;
+  color:var(--text);
+  background:#fff;
+  line-height:1.7;
+}
+a{text-decoration:none;color:inherit}
+.container{width:min(1120px,90%);margin:auto}
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* HEADER */
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(12px);
+  box-shadow:0 3px 20px rgba(32,60,74,.06);
+}
+.navbar{
+  min-height:76px;display:flex;
+  justify-content:space-between;
+  align-items:center;gap:20px;
+}
+.logo{color:var(--dark);font-size:21px;font-weight:700}
+nav{display:flex;align-items:center;gap:19px;flex-wrap:wrap}
+nav a{font-size:12px;color:var(--text);transition:.3s}
+nav a:hover{color:var(--blue)}
+.nav-booking{
+  background:var(--blue);color:white!important;
+  padding:10px 16px;border-radius:30px;
+}
+.nav-booking:hover{background:var(--dark)}
+.language-switcher select{
+  border:1px solid #d8e5ea;border-radius:24px;
+  background:#fff;color:var(--dark);
+  padding:9px 12px;font:600 12px 'Noto Sans Armenian',sans-serif;
+  cursor:pointer;outline:none;
 }
 
-html {
-  scroll-behavior: smooth;
+/* BUTTONS */
+.booking-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:9px;padding:14px 24px;border-radius:40px;
+  background:var(--blue);color:white;font-size:14px;
+  font-weight:600;box-shadow:0 9px 24px rgba(71,124,145,.2);
+  transition:.3s;
+}
+.booking-btn:hover{
+  background:var(--dark);transform:translateY(-3px);
+}
+.booking-btn.light{
+  background:white;color:var(--blue);
+  border:1px solid #dce9ee;box-shadow:none;
+}
+.booking-btn.light:hover{background:var(--light)}
+
+/* HERO */
+.hero{
+  background:linear-gradient(120deg,#f1f7f9,#fff 70%);
+  padding:75px 0 85px;overflow:hidden;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.1fr .9fr;
+  align-items:center;gap:55px;
+}
+.small-title{
+  color:var(--blue);font-size:13px;font-weight:600;
+  letter-spacing:1px;margin-bottom:18px;
+}
+.hero h1{
+  color:var(--dark);font-size:clamp(38px,5vw,60px);
+  line-height:1.25;margin-bottom:18px;font-weight:600;
+}
+.hero-description{
+  max-width:520px;font-size:16px;
+  color:#627783;margin-bottom:28px;
+}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:13px}
+.photo-frame{
+  width:100%;max-width:390px;height:460px;margin:auto;
+  border-radius:190px 190px 25px 25px;overflow:hidden;
+  background:#dceaf0;border:7px solid white;
+  box-shadow:0 20px 55px rgba(45,85,105,.15);
+  animation:float 5s ease-in-out infinite;
+}
+.photo-frame img{
+  width:100%;height:100%;object-fit:cover;
+  object-position:center;display:block;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-9px)}
 }
 
-body {
-  background: #ffffff;
-  color: #14243d;
-  font-family: 'Noto Sans Armenian', sans-serif;
+/* GENERAL SECTIONS */
+section{padding:85px 0}
+.section-heading{text-align:center;margin-bottom:45px}
+.section-heading span{
+  color:var(--blue);font-size:13px;font-weight:600;
+}
+.section-heading h2{
+  color:var(--dark);font-size:31px;margin-top:8px;
+}
+.section-heading p{
+  color:#71838c;font-size:14px;margin-top:10px;
 }
 
-/* MAIN */
-
-.main {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 50px 20px 65px;
-  text-align: center;
+/* ABOUT */
+.about-grid{
+  display:grid;grid-template-columns:.8fr 1.2fr;
+  gap:45px;align-items:center;
 }
-
-/* LOGO */
-
-.logo {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(130px, 22vw, 240px);
-  font-weight: 400;
-  line-height: .9;
-  letter-spacing: -12px;
-  color: #101f38;
-  animation: logoAppear 1.8s ease both;
+.about-photo{
+  width:100%;height:360px;overflow:hidden;
+  border-radius:25px;background:#e5f0f4;
+  box-shadow:0 15px 40px rgba(32,60,74,.10);
 }
-
-@keyframes logoAppear {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.about-photo img{
+  width:100%;height:100%;display:block;
+  object-fit:cover;object-position:center;
+  transition:transform .7s;
 }
-
-/* LOGO LINE */
-
-.logo-line {
-  width: 55px;
-  height: 1px;
-  background: #14243d;
-  margin: 35px auto 0;
-  animation: lineAppear 2s ease both;
-}
-
-@keyframes lineAppear {
-  from {width: 0; opacity: 0;}
-  to {width: 55px; opacity: 1;}
-}
+.about-photo:hover img{transform:scale(1.04)}
+.about-text h3{color:var(--dark);font-size:23px;margin-bottom:15px}
+.about-text p{color:#637781;font-size:14px;margin-bottom:13px}
 
 /* SERVICES */
-
-.services {
-  padding: 85px 22px 110px;
-  background: #ffffff;
+.services{background:#fff}
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+  max-width:900px;
+  margin:auto;
+}
+.service-card{
+  display:flex;align-items:center;gap:18px;
+  padding:23px 22px;
+  border:1px solid #e3edf1;
+  border-radius:16px;
+  background:#fff;
+  min-height:95px;
+  transition:.35s ease;
+}
+.service-card:hover{
+  transform:translateY(-5px);
+  border-color:#b9d2dc;
+  box-shadow:0 12px 30px rgba(32,60,74,.08);
+  background:#f8fbfc;
+}
+.service-number{
+  font-family:Georgia,serif;
+  font-size:25px;color:#9bb4c0;
+  min-width:38px;
+}
+.service-card h3{
+  color:var(--dark);font-size:15px;font-weight:500;
+  line-height:1.6;
+}
+.service-icon{
+  margin-left:auto;color:var(--blue);
+  font-size:21px;transition:.3s;
+}
+.service-card:hover .service-icon{transform:translate(4px,-4px)}
+.services-note{
+  text-align:center;color:#81919a;
+  font-size:12px;margin-top:25px;
 }
 
-.section-heading {
-  text-align: center;
-  margin-bottom: 65px;
+/* EXPERIENCE */
+.experience{background:var(--light)}
+.timeline{max-width:780px;margin:auto}
+.timeline-item{
+  position:relative;padding:5px 0 32px 30px;
+  border-left:2px solid #c6dce5;
+}
+.timeline-item:last-child{border-left-color:transparent}
+.timeline-item::before{
+  content:"";position:absolute;left:-7px;top:8px;
+  width:12px;height:12px;background:var(--blue);
+  border-radius:50%;
+}
+.timeline-date{color:var(--blue);font-size:13px;font-weight:700}
+.timeline-item h3{color:var(--dark);font-size:17px;margin:7px 0}
+.timeline-item p{color:#687c86;font-size:14px}
+
+/* EDUCATION */
+.education-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.education-card{
+  padding:27px 23px;border:1px solid #e5edf0;
+  border-radius:18px;background:white;
+  box-shadow:0 8px 28px rgba(32,60,74,.04);
+  transition:.3s;
+}
+.education-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 15px 35px rgba(32,60,74,.09);
+}
+.education-card .year{color:var(--blue);font-size:14px;font-weight:700}
+.education-card h3{color:var(--dark);font-size:16px;margin:12px 0}
+.education-card p{color:#71838c;font-size:13px}
+
+/* BOOKING */
+.online-booking{
+  background:linear-gradient(120deg,#294d5e,#477c91);
+  color:white;text-align:center;padding:65px 20px;
+}
+.online-booking h2{font-size:29px;margin-bottom:13px}
+.online-booking p{
+  max-width:650px;margin:0 auto 25px;
+  color:rgba(255,255,255,.85);font-size:14px;
 }
 
-.section-heading .eyebrow {
-  display: block;
-  font-size: 10px;
-  letter-spacing: 5px;
-  color: #8a96a5;
-  margin-bottom: 20px;
-  text-transform: uppercase;
+/* CONTACT */
+.contact{background:#f7fafb}
+.contact-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
 }
-
-.section-heading h2 {
-  font-family: 'Noto Sans Armenian', sans-serif;
-  font-weight: 400;
-  font-size: clamp(24px, 4vw, 36px);
-  color: #101f38;
+.contact-card{
+  background:white;border:1px solid #e7eef1;
+  border-radius:18px;padding:25px 18px;text-align:center;
+  transition:.3s;
 }
-
-.section-heading p {
-  margin-top: 15px;
-  font-size: 13px;
-  color: #8993a1;
-  font-weight: 300;
+.contact-card:hover{transform:translateY(-5px)}
+.contact-card .symbol{font-size:27px;margin-bottom:10px}
+.contact-card h3{color:var(--dark);font-size:15px;margin-bottom:7px}
+.contact-card p,.contact-card a{
+  color:#71838c;font-size:13px;overflow-wrap:anywhere;
 }
-
-/* SERVICE LIST */
-
-.service-list {
-  max-width: 850px;
-  margin: auto;
-  border-top: 1px solid #e8ebef;
-}
-
-.service-item {
-  display: flex;
-  align-items: center;
-  min-height: 100px;
-  padding: 22px 18px;
-  border-bottom: 1px solid #e8ebef;
-  transition: all .4s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.service-item::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: #f8f9fb;
-  transform: translateX(-101%);
-  transition: transform .5s ease;
-  z-index: 0;
-}
-
-.service-item:hover::before {
-  transform: translateX(0);
-}
-
-.service-item > * {
-  position: relative;
-  z-index: 1;
-}
-
-.service-number {
-  width: 75px;
-  flex-shrink: 0;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 25px;
-  color: #a0aaba;
-  font-weight: 400;
-}
-
-.service-name {
-  flex: 1;
-  font-size: clamp(15px, 2vw, 19px);
-  font-weight: 400;
-  color: #14243d;
-  text-align: left;
-  transition: letter-spacing .4s ease;
-}
-
-.service-item:hover .service-name {
-  letter-spacing: .5px;
-}
-
-.service-arrow {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 25px;
-  color: #14243d;
-  transition: transform .4s ease;
-}
-
-.service-item:hover .service-arrow {
-  transform: translate(5px, -5px);
-}
+.contact-booking{text-align:center;margin-top:35px}
 
 /* FOOTER */
-
-.footer {
-  text-align: center;
-  padding: 30px 20px;
-  border-top: 1px solid #eef0f3;
-  color: #8993a1;
-  font-size: 10px;
-  letter-spacing: 2px;
+footer{
+  background:var(--dark);color:white;
+  padding:25px 15px;text-align:center;font-size:12px;
 }
+footer p{opacity:.8}
 
-.footer span {
-  color: #14243d;
+/* ANIMATION */
+.reveal{
+  opacity:0;transform:translateY(25px);
+  transition:opacity .8s ease,transform .8s ease;
 }
+.reveal.visible{opacity:1;transform:translateY(0)}
 
-/* SCROLL ANIMATION */
-
-.reveal {
-  opacity: 0;
-  transform: translateY(25px);
-  transition: opacity .9s ease, transform .9s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
+.visually-hidden{
+  position:absolute;width:1px;height:1px;
+  padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0;
 }
 
 /* MOBILE */
-
-@media(max-width: 600px) {
-
-  .main {
-    min-height: 85vh;
-  }
-
-  .logo {
-    letter-spacing: -7px;
-  }
-
-  .services {
-    padding: 70px 18px 85px;
-  }
-
-  .section-heading {
-    margin-bottom: 45px;
-  }
-
-  .service-item {
-    min-height: 85px;
-    padding: 18px 5px;
-  }
-
-  .service-number {
-    width: 48px;
-    font-size: 21px;
-  }
-
-  .service-name {
-    font-size: 15px;
-  }
-
-  .service-arrow {
-    font-size: 22px;
-  }
+@media(max-width:850px){
+  .navbar{flex-direction:column;padding:15px 0}
+  nav{justify-content:center;gap:12px}
+  nav a{font-size:11px}
+  .hero-grid,.about-grid{grid-template-columns:1fr;text-align:center}
+  .hero-description{margin-left:auto;margin-right:auto}
+  .hero-buttons{justify-content:center}
+  .photo-frame{height:390px;max-width:320px}
+  .about-photo{height:390px;max-width:340px;margin:auto}
+  .education-grid,.contact-grid{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:1fr}
+  section{padding:65px 0}
+  .section-heading h2{font-size:26px}
 }
-
-@media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
-
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
+@media(max-width:480px){
+  .service-card{padding:19px 15px;min-height:85px}
+  .service-card h3{font-size:14px}
+  .hero h1{font-size:42px}
 }
-
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation:none!important;
+    transition:none!important;
+  }
+  .reveal{opacity:1;transform:none}
+}
 </style>
 </head>
 
 <body>
 
-<!-- LOGO SECTION -->
+<header>
+  <div class="container navbar">
+    <a href="#home" class="logo">Տաթև Մարկոսյան</a>
 
-<section class="main">
+    <nav>
+      <a href="#home" data-i18n="navHome">Գլխավոր</a>
+      <a href="#about" data-i18n="navAbout">Իմ մասին</a>
+      <a href="#services" data-i18n="navServices">Ծառայություններ</a>
+      <a href="#experience" data-i18n="navExperience">Փորձ</a>
+      <a href="#education" data-i18n="navEducation">Կրթություն</a>
+      <a href="#contact" data-i18n="navContact">Կապ</a>
 
-  <div class="logo">AM</div>
+      <a class="nav-booking"
+         href="https://booking.wigmore.am/hy/booking?branch=cmetlkl850002lwribfyax3op&amp;kind=paid&amp;service=cmg8yd964001plwecdcqzixt1&amp;doctor=cmgaify7s001blwv1t4fatobu"
+         target="_blank" rel="noopener noreferrer"
+         data-i18n="booking">
+        Առցանց գրանցում
+      </a>
 
-  <div class="logo-line"></div>
+      <div class="language-switcher">
+        <label for="siteLanguage" class="visually-hidden">Language</label>
+        <select id="siteLanguage" aria-label="Choose language">
+          <option value="hy">Հայերեն</option>
+          <option value="ru">Русский</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+    </nav>
+  </div>
+</header>
 
-</section>
+<main>
 
+<!-- HERO -->
 
-<!-- SERVICES SECTION -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
 
-<section class="services">
+    <div class="reveal">
+      <div class="small-title" data-i18n="specialty">
+        ՔԻԹ-ԿՈԿՈՐԴ-ԱԿԱՆՋԱԲԱՆ · ԼՕՌ
+      </div>
 
-  <div class="section-heading reveal">
+      <h1 data-i18n="name">Տաթև<br>Մարկոսյան</h1>
 
-    <span class="eyebrow">AM · MEDICAL</span>
+      <p class="hero-description" data-i18n="heroDescription">
+        Մասնագիտական և հոգատար մոտեցում քիթ-կոկորդ-ականջի
+        առողջության պահպանման և բուժման հարցերում։
+      </p>
 
-    <h2>Մասնագիտական ծառայություններ</h2>
+      <div class="hero-buttons">
+        <a class="booking-btn"
+           href="https://booking.wigmore.am/hy/booking?branch=cmetlkl850002lwribfyax3op&amp;kind=paid&amp;service=cmg8yd964001plwecdcqzixt1&amp;doctor=cmgaify7s001blwv1t4fatobu"
+           target="_blank" rel="noopener noreferrer"
+           data-i18n="bookOnline">
+          Գրանցվել առցանց ↗
+        </a>
 
-    <p>Հետազոտություն · Խորհրդատվություն · Բուժում</p>
+        <a class="booking-btn light" href="#about" data-i18n="aboutMe">
+          Իմ մասին
+        </a>
+      </div>
+    </div>
+
+    <div class="photo-frame reveal">
+      <img
+        src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/954742666_1889283545426229_4626315789129627478_n.jpg?v=1797274614"
+        alt="Տաթև Մարկոսյան">
+    </div>
 
   </div>
+</section>
 
+<!-- ABOUT -->
 
-  <div class="service-list">
+<section id="about">
+  <div class="container">
 
-    <div class="service-item reveal">
-      <span class="service-number">01</span>
-      <h3 class="service-name">Խորհրդատվություն</h3>
-      <span class="service-arrow">↗</span>
+    <div class="section-heading reveal">
+      <span data-i18n="aboutLabel">ԻՄ ՄԱՍԻՆ</span>
+      <h2 data-i18n="aboutTitle">Բժշկություն՝ հոգատարությամբ</h2>
     </div>
 
-    <div class="service-item reveal">
-      <span class="service-number">02</span>
-      <h3 class="service-name">Վիրահատություն</h3>
-      <span class="service-arrow">↗</span>
+    <div class="about-grid reveal">
+
+      <div class="about-photo">
+        <img
+          src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/958280815_1468709162127750_7702449114409441941_n.jpg?v=1797277106"
+          alt="Տաթև Մարկոսյան">
+      </div>
+
+      <div class="about-text">
+        <h3 data-i18n="namePlain">Տաթև Մարկոսյան</h3>
+
+        <p data-i18n="aboutText1">
+          Ես Տաթև Մարկոսյանն եմ՝ քիթ-կոկորդ-ականջաբան։
+          Իմ աշխատանքում կարևորում եմ յուրաքանչյուր պացիենտի
+          նկատմամբ անհատական և հոգատար մոտեցումը։
+        </p>
+
+        <p data-i18n="aboutText2">
+          Իմ նպատակն է ապահովել մասնագիտական խորհրդատվություն,
+          ճշգրիտ գնահատում և բուժման համապատասխան մոտեցում՝
+          հիմնված ժամանակակից բժշկական գիտելիքների վրա։
+        </p>
+
+        <p data-i18n="aboutText3">
+          Աշխատում եմ ինչպես մեծահասակների, այնպես էլ երեխաների հետ։
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES AND INVESTIGATIONS -->
+
+<section class="services" id="services">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <span data-i18n="servicesLabel">ՄԱՍՆԱԳԻՏԱԿԱՆ ԾԱՌԱՅՈՒԹՅՈՒՆՆԵՐ</span>
+      <h2 data-i18n="servicesTitle">Ծառայություններ և հետազոտություններ</h2>
+      <p data-i18n="servicesSubtitle">
+        Խորհրդատվություն · Հետազոտություն · Բուժում
+      </p>
     </div>
 
-    <div class="service-item reveal">
-      <span class="service-number">03</span>
-      <h3 class="service-name">Աուդիոմետրիա</h3>
-      <span class="service-arrow">↗</span>
+    <div class="services-grid">
+
+      <article class="service-card reveal">
+        <span class="service-number">01</span>
+        <h3 data-i18n="service1">Խորհրդատվություն</h3>
+        <span class="service-icon">↗</span>
+      </article>
+
+      <article class="service-card reveal">
+        <span class="service-number">02</span>
+        <h3 data-i18n="service2">Վիրահատություն</h3>
+        <span class="service-icon">↗</span>
+      </article>
+
+      <article class="service-card reveal">
+        <span class="service-number">03</span>
+        <h3 data-i18n="service3">Աուդիոմետրիա</h3>
+        <span class="service-icon">↗</span>
+      </article>
+
+      <article class="service-card reveal">
+        <span class="service-number">04</span>
+        <h3 data-i18n="service4">Տիմպանոմետրիա</h3>
+        <span class="service-icon">↗</span>
+      </article>
+
+      <article class="service-card reveal">
+        <span class="service-number">05</span>
+        <h3 data-i18n="service5">Ֆիբրոլարինգոսկոպիա</h3>
+        <span class="service-icon">↗</span>
+      </article>
+
     </div>
 
-    <div class="service-item reveal">
-      <span class="service-number">04</span>
-      <h3 class="service-name">Տիմպանոմետրիա</h3>
-      <span class="service-arrow">↗</span>
+    <p class="services-note reveal" data-i18n="servicesNote">
+      Ծառայությունների և հետազոտությունների վերաբերյալ մանրամասների համար կարող եք կապ հաստատել։
+    </p>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+
+<section class="experience" id="experience">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <span data-i18n="journey">ՄԱՍՆԱԳԻՏԱԿԱՆ ՃԱՆԱՊԱՐՀ</span>
+      <h2 data-i18n="experienceTitle">Աշխատանքային փորձ</h2>
     </div>
 
-    <div class="service-item reveal">
-      <span class="service-number">05</span>
-      <h3 class="service-name">Ֆիբրոլարինգոսկոպիա</h3>
-      <span class="service-arrow">↗</span>
+    <div class="timeline">
+
+      <div class="timeline-item reveal">
+        <div class="timeline-date">03.2022 – 02.2023</div>
+        <h3 data-i18n="clinic">Դա Վինչի կլինիկա «Լսողության ակադեմիա»</h3>
+        <p data-i18n="clinicDescription">
+          Քիթ-կոկորդ-ականջաբան, մասնագիտացված լսապրոթեզավորման մեջ։
+        </p>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-date">02.2023 – մինչ օրս</div>
+        <h3>Wigmore Hospital For Children</h3>
+        <p data-i18n="pediatricEnt">Մանկական քիթ-կոկորդ-ականջաբան։</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <span data-i18n="educationLabel">ԿՐԹՈՒԹՅՈՒՆ</span>
+      <h2 data-i18n="educationTitle">Կրթություն և մասնագիտացում</h2>
+    </div>
+
+    <div class="education-grid">
+
+      <div class="education-card reveal">
+        <div class="year">2012 – 2018</div>
+        <h3 data-i18n="university">
+          Երևանի Մխիթար Հերացու անվան պետական բժշկական համալսարան
+        </h3>
+        <p data-i18n="generalMedicine">Բուժական գործ</p>
+      </div>
+
+      <div class="education-card reveal">
+        <div class="year">2018 – 2022</div>
+        <h3 data-i18n="erebuni">«Էրեբունի» բժշկական կենտրոն</h3>
+        <p data-i18n="residency">
+          Քիթ-կոկորդ-ականջաբանության կլինիկական օրդինատոր
+        </p>
+      </div>
+
+      <div class="education-card reveal">
+        <div class="year">2022</div>
+        <h3 data-i18n="muratsan">«Մուրացան» բժշկական համալիր</h3>
+        <p data-i18n="pediatricResidency">
+          Մանկական քիթ-կոկորդ-ականջաբանության կլինիկական օրդինատոր
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ONLINE BOOKING -->
+
+<section class="online-booking reveal">
+  <h2 data-i18n="bookingTitle">Կարող եք գրանցվել առցանց</h2>
+
+  <p data-i18n="bookingDescription">
+    Այցի համար գրանցվելու նպատակով սեղմեք ստորև նշված կոճակը։
+    Դուք կտեղափոխվեք Wigmore-ի առցանց գրանցման էջ։
+  </p>
+
+  <a class="booking-btn light"
+     href="https://booking.wigmore.am/hy/booking?branch=cmetlkl850002lwribfyax3op&amp;kind=paid&amp;service=cmg8yd964001plwecdcqzixt1&amp;doctor=cmgaify7s001blwv1t4fatobu"
+     target="_blank" rel="noopener noreferrer"
+     data-i18n="appointment">
+    Գրանցվել այցի ↗
+  </a>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <span data-i18n="contactLabel">ԿԱՊ</span>
+      <h2 data-i18n="contactTitle">Կապ հաստատել</h2>
+      <p data-i18n="contactDescription">
+        Հարցերի և կապի համար կարող եք օգտվել ստորև նշված տվյալներից։
+      </p>
+    </div>
+
+    <div class="contact-grid">
+
+      <div class="contact-card reveal">
+        <div class="symbol">☎</div>
+        <h3 data-i18n="phone">Հեռախոս</h3>
+        <a href="tel:+37412345678">+374 12 345 678</a>
+      </div>
+
+      <div class="contact-card reveal">
+        <div class="symbol">◎</div>
+        <h3>Instagram</h3>
+        <a href="https://www.instagram.com/dr_tatev_markosyan/"
+           target="_blank" rel="noopener noreferrer">
+          @dr_tatev_markosyan
+        </a>
+      </div>
+
+      <div class="contact-card reveal">
+        <div class="symbol">✚</div>
+        <h3 data-i18n="onlineBooking">Առցանց գրանցում</h3>
+        <a href="https://booking.wigmore.am/hy/booking?branch=cmetlkl850002lwribfyax3op&amp;kind=paid&amp;service=cmg8yd964001plwecdcqzixt1&amp;doctor=cmgaify7s001blwv1t4fatobu"
+           target="_blank" rel="noopener noreferrer"
+           data-i18n="bookVisit">
+          Գրանցվել այցի
+        </a>
+      </div>
+
+    </div>
+
+    <div class="contact-booking reveal">
+      <a class="booking-btn"
+         href="https://booking.wigmore.am/hy/booking?branch=cmetlkl850002lwribfyax3op&amp;kind=paid&amp;service=cmg8yd964001plwecdcqzixt1&amp;doctor=cmgaify7s001blwv1t4fatobu"
+         target="_blank" rel="noopener noreferrer"
+         data-i18n="bookOnline">
+        Կարող եք գրանցվել առցանց ↗
+      </a>
     </div>
 
   </div>
-
 </section>
 
+</main>
 
-<!-- FOOTER -->
-
-<footer class="footer">
-  <span>AM</span> &nbsp; · &nbsp; MEDICAL SERVICES
+<footer>
+  <p data-i18n="copyright">
+    © 2026 Տաթև Մարկոսյան · Բոլոր իրավունքները պաշտպանված են
+  </p>
 </footer>
 
-
-<!-- ANIMATION SCRIPT -->
-
 <script>
+const translations = {
+  hy: {
+    navHome:"Գլխավոր",
+    navAbout:"Իմ մասին",
+    navServices:"Ծառայություններ",
+    navExperience:"Փորձ",
+    navEducation:"Կրթություն",
+    navContact:"Կապ",
+    booking:"Առցանց գրանցում",
+    specialty:"ՔԻԹ-ԿՈԿՈՐԴ-ԱԿԱՆՋԱԲԱՆ · ԼՕՌ",
+    name:"Տաթև<br>Մարկոսյան",
+    namePlain:"Տաթև Մարկոսյան",
+    heroDescription:"Մասնագիտական և հոգատար մոտեցում քիթ-կոկորդ-ականջի առողջության պահպանման և բուժման հարցերում։",
+    bookOnline:"Գրանցվել առցանց ↗",
+    aboutMe:"Իմ մասին",
+    aboutLabel:"ԻՄ ՄԱՍԻՆ",
+    aboutTitle:"Բժշկություն՝ հոգատարությամբ",
+    aboutText1:"Ես Տաթև Մարկոսյանն եմ՝ քիթ-կոկորդ-ականջաբան։ Իմ աշխատանքում կարևորում եմ յուրաքանչյուր պացիենտի նկատմամբ անհատական և հոգատար մոտեցումը։",
+    aboutText2:"Իմ նպատակն է ապահովել մասնագիտական խորհրդատվություն, ճշգրիտ գնահատում և բուժման համապատասխան մոտեցում՝ հիմնված ժամանակակից բժշկական գիտելիքների վրա։",
+    aboutText3:"Աշխատում եմ ինչպես մեծահասակների, այնպես էլ երեխաների հետ։",
+    servicesLabel:"ՄԱՍՆԱԳԻՏԱԿԱՆ ԾԱՌԱՅՈՒԹՅՈՒՆՆԵՐ",
+    servicesTitle:"Ծառայություններ և հետազոտություններ",
+    servicesSubtitle:"Խորհրդատվություն · Հետազոտություն · Բուժում",
+    service1:"Խորհրդատվություն",
+    service2:"Վիրահատություն",
+    service3:"Աուդիոմետրիա",
+    service4:"Տիմպանոմետրիա",
+    service5:"Ֆիբրոլարինգոսկոպիա",
+    servicesNote:"Ծառայությունների և հետազոտությունների վերաբերյալ մանրամասների համար կարող եք կապ հաստատել։",
+    journey:"ՄԱՍՆԱԳԻՏԱԿԱՆ ՃԱՆԱՊԱՐՀ",
+    experienceTitle:"Աշխատանքային փորձ",
+    clinic:"Դա Վինչի կլինիկա «Լսողության ակադեմիա»",
+    clinicDescription:"Քիթ-կոկորդ-ականջաբան, մասնագիտացված լսապրոթեզավորման մեջ։",
+    pediatricEnt:"Մանկական քիթ-կոկորդ-ականջաբան։",
+    educationLabel:"ԿՐԹՈՒԹՅՈՒՆ",
+    educationTitle:"Կրթություն և մասնագիտացում",
+    university:"Երևանի Մխիթար Հերացու անվան պետական բժշկական համալսարան",
+    generalMedicine:"Բուժական գործ",
+    erebuni:"«Էրեբունի» բժշկական կենտրոն",
+    residency:"Քիթ-կոկորդ-ականջաբանության կլինիկական օրդինատոր",
+    muratsan:"«Մուրացան» բժշկական համալիր",
+    pediatricResidency:"Մանկական քիթ-կոկորդ-ականջաբանության կլինիկական օրդինատոր",
+    bookingTitle:"Կարող եք գրանցվել առցանց",
+    bookingDescription:"Այցի համար գրանցվելու նպատակով սեղմեք ստորև նշված կոճակը։ Դուք կտեղափոխվեք Wigmore-ի առցանց գրանցման էջ։",
+    appointment:"Գրանցվել այցի ↗",
+    contactLabel:"ԿԱՊ",
+    contactTitle:"Կապ հաստատել",
+    contactDescription:"Հարցերի և կապի համար կարող եք օգտվել ստորև նշված տվյալներից։",
+    phone:"Հեռախոս",
+    onlineBooking:"Առցանց գրանցում",
+    bookVisit:"Գրանցվել այցի",
+    copyright:"© 2026 Տաթև Մարկոսյան · Բոլոր իրավունքները պաշտպանված են"
+  },
 
-const observer = new IntersectionObserver((entries) => {
+  ru: {
+    navHome:"Главная",
+    navAbout:"Обо мне",
+    navServices:"Услуги",
+    navExperience:"Опыт",
+    navEducation:"Образование",
+    navContact:"Контакты",
+    booking:"Онлайн-запись",
+    specialty:"ОТОРИНОЛАРИНГОЛОГ · ЛОР",
+    name:"Татев<br>Маркосян",
+    namePlain:"Татев Маркосян",
+    heroDescription:"Профессиональный и внимательный подход к сохранению и лечению здоровья уха, горла и носа.",
+    bookOnline:"Записаться онлайн ↗",
+    aboutMe:"Обо мне",
+    aboutLabel:"ОБО МНЕ",
+    aboutTitle:"Медицина с заботой",
+    aboutText1:"Я Татев Маркосян, врач-оториноларинголог. В своей работе я уделяю особое внимание индивидуальному и внимательному подходу к каждому пациенту.",
+    aboutText2:"Моя цель — обеспечить профессиональную консультацию, точную оценку состояния и подобрать подход к лечению на основе современных медицинских знаний.",
+    aboutText3:"Работаю как со взрослыми, так и с детьми.",
+    servicesLabel:"ПРОФЕССИОНАЛЬНЫЕ УСЛУГИ",
+    servicesTitle:"Услуги и исследования",
+    servicesSubtitle:"Консультация · Диагностика · Лечение",
+    service1:"Консультация",
+    service2:"Хирургическое лечение",
+    service3:"Аудиометрия",
+    service4:"Тимпанометрия",
+    service5:"Фиброларингоскопия",
+    servicesNote:"Для получения подробной информации об услугах и исследованиях свяжитесь с нами.",
+    journey:"ПРОФЕССИОНАЛЬНЫЙ ПУТЬ",
+    experienceTitle:"Опыт работы",
+    clinic:"Клиника «Да Винчи», «Академия слуха»",
+    clinicDescription:"Врач-оториноларинголог, специализация — слухопротезирование.",
+    pediatricEnt:"Детский врач-оториноларинголог.",
+    educationLabel:"ОБРАЗОВАНИЕ",
+    educationTitle:"Образование и специализация",
+    university:"Ереванский государственный медицинский университет имени Мхитара Гераци",
+    generalMedicine:"Лечебное дело",
+    erebuni:"Медицинский центр «Эребуни»",
+    residency:"Клиническая ординатура по оториноларингологии",
+    muratsan:"Медицинский комплекс «Мурацан»",
+    pediatricResidency:"Клиническая ординатура по детской оториноларингологии",
+    bookingTitle:"Вы можете записаться онлайн",
+    bookingDescription:"Чтобы записаться на приём, нажмите кнопку ниже. Вы перейдёте на страницу онлайн-записи Wigmore.",
+    appointment:"Записаться на приём ↗",
+    contactLabel:"КОНТАКТЫ",
+    contactTitle:"Связаться",
+    contactDescription:"По вопросам и для связи воспользуйтесь указанными ниже контактными данными.",
+    phone:"Телефон",
+    onlineBooking:"Онлайн-запись",
+    bookVisit:"Записаться на приём",
+    copyright:"© 2026 Татев Маркосян · Все права защищены"
+  },
 
-  entries.forEach((entry) => {
+  en: {
+    navHome:"Home",
+    navAbout:"About",
+    navServices:"Services",
+    navExperience:"Experience",
+    navEducation:"Education",
+    navContact:"Contact",
+    booking:"Online booking",
+    specialty:"OTORHINOLARYNGOLOGIST · ENT",
+    name:"Tatev<br>Markosyan",
+    namePlain:"Tatev Markosyan",
+    heroDescription:"Professional and compassionate care for the health and treatment of the ear, nose and throat.",
+    bookOnline:"Book online ↗",
+    aboutMe:"About me",
+    aboutLabel:"ABOUT ME",
+    aboutTitle:"Medicine with care",
+    aboutText1:"I am Tatev Markosyan, an otorhinolaryngologist. I value an individual and caring approach to every patient.",
+    aboutText2:"My goal is to provide professional consultations, accurate assessments and an appropriate treatment approach based on current medical knowledge.",
+    aboutText3:"I work with both adults and children.",
+    servicesLabel:"PROFESSIONAL SERVICES",
+    servicesTitle:"Services and Investigations",
+    servicesSubtitle:"Consultation · Diagnostics · Treatment",
+    service1:"Consultation",
+    service2:"Surgery",
+    service3:"Audiometry",
+    service4:"Tympanometry",
+    service5:"Fibrolaryngoscopy",
+    servicesNote:"For more information about services and investigations, please get in touch.",
+    journey:"PROFESSIONAL JOURNEY",
+    experienceTitle:"Work Experience",
+    clinic:"Da Vinci Clinic, “Hearing Academy”",
+    clinicDescription:"Otorhinolaryngologist, specializing in hearing-aid fitting.",
+    pediatricEnt:"Pediatric otorhinolaryngologist.",
+    educationLabel:"EDUCATION",
+    educationTitle:"Education & Specialization",
+    university:"Yerevan State Medical University after Mkhitar Heratsi",
+    generalMedicine:"General Medicine",
+    erebuni:"Erebuni Medical Center",
+    residency:"Clinical Residency in Otorhinolaryngology",
+    muratsan:"Muratsan Medical Complex",
+    pediatricResidency:"Clinical Residency in Pediatric Otorhinolaryngology",
+    bookingTitle:"Book an Appointment Online",
+    bookingDescription:"To book an appointment, click the button below. You will be redirected to Wigmore’s online booking page.",
+    appointment:"Book an appointment ↗",
+    contactLabel:"CONTACT",
+    contactTitle:"Get in Touch",
+    contactDescription:"For questions or enquiries, please use the contact details below.",
+    phone:"Phone",
+    onlineBooking:"Online booking",
+    bookVisit:"Book an appointment",
+    copyright:"© 2026 Tatev Markosyan · All rights reserved"
+  }
+};
 
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
+const languageSelect = document.getElementById("siteLanguage");
+
+function setLanguage(lang) {
+  const dictionary = translations[lang] || translations.hy;
+
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.dataset.i18n;
+    if (dictionary[key] !== undefined) {
+      element.innerHTML = dictionary[key];
     }
-
   });
 
-}, {
-  threshold: 0.12
+  document.documentElement.lang = lang;
+  languageSelect.value = lang;
+
+  document.title = lang === "ru"
+    ? "Татев Маркосян | Оториноларинголог"
+    : lang === "en"
+      ? "Tatev Markosyan | ENT Specialist"
+      : "Տաթև Մարկոսյան | Քիթ-կոկորդ-ականջաբան";
+
+  try {
+    localStorage.setItem("tatevSiteLanguage", lang);
+  } catch(e) {}
+}
+
+let savedLanguage = "hy";
+try {
+  const stored = localStorage.getItem("tatevSiteLanguage");
+  if (["hy","ru","en"].includes(stored)) savedLanguage = stored;
+} catch(e) {}
+
+languageSelect.addEventListener("change", e => {
+  setLanguage(e.target.value);
 });
 
-document.querySelectorAll('.reveal').forEach((element) => {
+setLanguage(savedLanguage);
+
+/* SCROLL ANIMATION */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(element => {
   observer.observe(element);
 });
-
 </script>
 
 </body>
